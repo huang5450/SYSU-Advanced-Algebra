@@ -1,0 +1,256 @@
+% ==STYLE-BEGIN==
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.4cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% ---- 版式 ----
+\linespread{1.15}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.6em}
+\setlist{nosep,leftmargin=2em}
+
+% ---- 页眉 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\coursename}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- 定理环境：中文用正体，标题加粗，按小节共用一条流水号 ----
+\newtheoremstyle{cnthm}{0.7em}{0.7em}{\normalfont}{}{\bfseries}{}{0.5em}{}
+\theoremstyle{cnthm}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{defn}[thm]{定义}
+\newtheorem{rem}[thm]{注}
+\newtheorem{exa}[thm]{例}
+\newtheorem{conj}[thm]{猜想}
+\renewcommand{\proofname}{\bfseries 证明}
+\providecommand{\coursename}{}
+% ==STYLE-END==
+
+
+\renewcommand{\coursename}{高等代数\,·\,1130}
+\title{高等代数 1130}
+\date{}
+\begin{document}
+\maketitle
+
+\section{分块矩阵的乘法}
+
+设 $A=(a_{ij})\in M_{m,n}(K)$，$B=(b_{ij})\in M_{n,k}(K)$。把 $A$ 的行分成 $r$ 组，各组行数为
+$m_1,\ldots,m_r$；把 $A$ 的列分成 $s$ 组，各组列数为 $n_1,\ldots,n_s$。把 $B$ 的行按同样的 $n_1,\ldots,n_s$ 分组，把 $B$ 的列分成 $t$ 组，各组列数为 $k_1,\ldots,k_t$。于是
+\[
+m=\sum_{i=1}^{r}m_i,\qquad
+n=\sum_{j=1}^{s}n_j,\qquad
+k=\sum_{j=1}^{t}k_j.
+\]
+分块后可写成
+\[
+A=\begin{pmatrix}
+A_{11}&\cdots&A_{1s}\\
+\vdots&&\vdots\\
+A_{r1}&\cdots&A_{rs}
+\end{pmatrix},
+\qquad
+B=\begin{pmatrix}
+B_{11}&\cdots&B_{1t}\\
+\vdots&&\vdots\\
+B_{s1}&\cdots&B_{st}
+\end{pmatrix},
+\]
+其中
+\[
+A_{ij}\in M_{m_i,n_j}(K),\qquad
+B_{ij}\in M_{n_i,k_j}(K).
+\]
+这里 $A$ 的列分法必须与 $B$ 的行分法一致；否则内层各块乘积没有意义。
+
+按上述方式分块时，$AB$ 也可以分块计算：
+\[
+AB=
+\begin{pmatrix}
+C_{11}&\cdots&C_{1t}\\
+\vdots&&\vdots\\
+C_{r1}&\cdots&C_{rt}
+\end{pmatrix},
+\qquad
+C_{ij}=\sum_{l=1}^{s}A_{il}B_{lj}.
+\]
+这是通常的矩阵乘法公式在分块情形下的形式：比较各元素的表达式，先按内层分组内求和，再对各段求和即可。
+
+\section{准对角矩阵}
+
+设 $A_i\in M_{n_i}(K)$（$i=1,\ldots,s$）。称
+\[
+A=\operatorname{diag}(A_1,A_2,\ldots,A_s)
+=
+\begin{pmatrix}
+A_1&&&\\
+&A_2&&\\
+&&\ddots&\\
+&&&A_s
+\end{pmatrix}
+\]
+为\textbf{准对角矩阵}。
+
+\begin{prop}
+设
+\[
+A=\operatorname{diag}(A_1,\ldots,A_s),\qquad
+B=\operatorname{diag}(B_1,\ldots,B_s),
+\]
+其中 $A_i,B_i\in M_{n_i}(K)$。则
+\[
+AB=\operatorname{diag}(A_1B_1,\ldots,A_sB_s).
+\]
+\end{prop}
+
+\begin{prop}
+若 $A=\operatorname{diag}(A_1,\ldots,A_s)$，则
+\[
+r(A)=\sum_{i=1}^{s}r(A_i).
+\]
+\end{prop}
+
+\begin{prop}
+准对角矩阵 $A=\operatorname{diag}(A_1,\ldots,A_s)$ 可逆，当且仅当每个 $A_i$ 都可逆；此时
+\[
+A^{-1}=\operatorname{diag}(A_1^{-1},\ldots,A_s^{-1}).
+\]
+\end{prop}
+
+以上结论均可由分块矩阵的乘法直接验证。
+
+\section{分块矩阵的秩}
+
+\begin{prop}
+设
+\[
+M=\begin{pmatrix}A&B\\O&C\end{pmatrix},
+\]
+其中各块可按相应阶数分块。则
+\[
+r(M)\ge r(A)+r(C).
+\]
+\end{prop}
+
+\begin{proof}
+对 $A$ 和 $C$ 分别取秩标准形，并作相应的分块初等行列变换；这些变换不改变秩。由所得标准形中两个互不相交的单位块（分别贡献 $r(A)$ 与 $r(C)$）可见，$M$ 有一个 $r(A)+r(C)$ 阶的非零子式，故 $r(M)\ge r(A)+r(C)$。
+\end{proof}
+
+\begin{cor}
+若 $A$ 是行满秩的，或 $C$ 是列满秩的，则
+\[
+r(M)=r(A)+r(C).
+\]
+\end{cor}
+
+\begin{prop}[Frobenius 秩不等式]
+若 $A\in M_{m,n}(K)$，$B\in M_{n,s}(K)$，$C\in M_{s,t}(K)$，则
+\[
+r(ABC)\ge r(AB)+r(BC)-r(B).
+\]
+\end{prop}
+
+\begin{proof}
+令
+\[
+M=\begin{pmatrix}AB&0\\ B&BC\end{pmatrix}.
+\]
+这是分块下三角矩阵，故由上面的命题
+\[
+r(M)\ge r(AB)+r(BC).
+\]
+另一方面，乘以两个满秩的分块矩阵得
+\[
+\begin{pmatrix}E_m&-A\\0&E_n\end{pmatrix}
+\begin{pmatrix}AB&0\\ B&BC\end{pmatrix}
+\begin{pmatrix}E_s&-C\\0&E_t\end{pmatrix}
+=
+\begin{pmatrix}0&-ABC\\ B&0\end{pmatrix}.
+\]
+左右两边的矩阵都是满秩矩阵的乘积，故秩相同；右边矩阵交换两个块行、两个块列后成为分块对角形，故其秩为 $r(ABC)+r(B)$。因此
+\[
+r(M)=r(ABC)+r(B).
+\]
+比较两式即得
+\[
+r(ABC)+r(B)\ge r(AB)+r(BC),
+\]
+也就是所要的 Frobenius 秩不等式。
+\end{proof}
+
+在 Frobenius 秩不等式中取 $B=E_n$（相应地 $s=n$），便得到 Sylvester 秩不等式
+\[
+r(AC)\ge r(A)+r(C)-n.
+\]
+
+分块矩阵也可以像数字矩阵那样进行初等行列变换而不改变秩；这可以通过把分块初等行列变换写成满秩矩阵的乘法来说明。
+
+\section{分块矩阵的逆}
+
+\begin{prop}
+设
+\[
+M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\in M_n(K),\qquad A\in M_k(K).
+\]
+如果 $A$ 可逆，且
+\[
+S=D-CA^{-1}B
+\]
+也可逆，则
+\[
+M^{-1}=
+\begin{pmatrix}
+A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\[2pt]
+-S^{-1}CA^{-1}&S^{-1}
+\end{pmatrix}.
+\]
+\end{prop}
+\begin{proof}
+作分块初等变换：
+\[
+\begin{pmatrix}E_k&0\\-CA^{-1}&E_{n-k}\end{pmatrix}
+\begin{pmatrix}A&B\\C&D\end{pmatrix}
+\begin{pmatrix}E_k&-A^{-1}B\\0&E_{n-k}\end{pmatrix}
+=
+\begin{pmatrix}A&0\\0&S\end{pmatrix}.
+\]
+两边取逆即得所给公式。
+\end{proof}
+
+进一步，如果 $D$ 也可逆，且 $A-BD^{-1}C$ 也可逆，则同理
+\[
+M^{-1}=
+\begin{pmatrix}
+(A-BD^{-1}C)^{-1}&-(A-BD^{-1}C)^{-1}BD^{-1}\\[2pt]
+-D^{-1}C(A-BD^{-1}C)^{-1}&
+D^{-1}+D^{-1}C(A-BD^{-1}C)^{-1}BD^{-1}
+\end{pmatrix}.
+\]
+比较两种求逆公式，还得到
+\[
+(A-BD^{-1}C)^{-1}
+=A^{-1}+A^{-1}B(D-CA^{-1}B)^{-1}CA^{-1}.
+\]
+
+\begin{thm}[Morrison--Sherman--Woodbury]
+设 $A\in M_m(K)$，$B\in M_{m,n}(K)$，$C\in M_n(K)$，$D\in M_{n,m}(K)$。如果 $A,C$ 可逆，且 $C^{-1}+DA^{-1}B$ 可逆，则
+\[
+(A+BCD)^{-1}
+=A^{-1}-A^{-1}B(C^{-1}+DA^{-1}B)^{-1}DA^{-1}.
+\]
+同时
+\[
+(A+BCD)^{-1}=A^{-1}(E_m+BCDA^{-1})^{-1}.
+\]
+\end{thm}
+
+\end{document}

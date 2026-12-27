@@ -1,0 +1,800 @@
+% ==STYLE-BEGIN==
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.4cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% ---- 版式 ----
+\linespread{1.15}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.6em}
+\setlist{nosep,leftmargin=2em}
+
+% ---- 页眉 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\coursename}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- 定理环境：中文用正体，标题加粗，按小节共用一条流水号 ----
+\newtheoremstyle{cnthm}{0.7em}{0.7em}{\normalfont}{}{\bfseries}{}{0.5em}{}
+\theoremstyle{cnthm}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{defn}[thm]{定义}
+\newtheorem{rem}[thm]{注}
+\newtheorem{exa}[thm]{例}
+\newtheorem{conj}[thm]{猜想}
+\renewcommand{\proofname}{\bfseries 证明}
+\providecommand{\coursename}{}
+% ==STYLE-END==
+\renewcommand{\coursename}{高等代数\,·\,行列式}
+\title{高等代数\,·\,行列式}
+\date{}
+\allowdisplaybreaks[4]
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\maketitle
+
+\section{行列式函数\ \texorpdfstring{$\det(A)$}{det(A)}}
+
+以下直接从排列与反序数出发定义行列式。
+
+\subsection{排列与反序数}
+
+设 $n$ 是正整数。一个双射
+\[
+\sigma:\{1,2,\ldots,n\}\longrightarrow \{1,2,\ldots,n\}
+\]
+称为 $1,2,\ldots,n$ 的一个\textbf{排列}，记作
+$\sigma(1)\sigma(2)\cdots\sigma(n)$，或简记为 $i_1i_2\cdots i_n$。
+
+对 $1\le j<k\le n$，如果 $i_j>i_k$，则称有序对 $(i_j,i_k)$ 为排列
+$i_1i_2\cdots i_n$ 的一个\textbf{反序对}。排列中反序对的个数称为该排列的
+\textbf{反序数}，记作
+\[
+N(i_1i_2\cdots i_n).
+\]
+若 $\tau(i_j)$ 表示排列中排在 $i_j$ 之前且大于 $i_j$ 的数的个数，则
+\[
+N(i_1i_2\cdots i_n)=\tau(i_1)+\tau(i_2)+\cdots+\tau(i_n).
+\]
+
+把排列中相邻的两个数交换位置称为一次\textbf{相邻对换}。一次相邻对换使反序数增加或减少 $1$，因而改变反序数的奇偶性；于是交换排列中任意两个位置上的数，也会改变反序数的奇偶性。
+
+反复把 $1$ 与它前面的数作相邻对换，可将 $1$ 移到第 $1$ 位，需 $\tau(1)$ 次；再把 $2$ 移到第 $2$ 位，需 $\tau(2)$ 次；依此类推，共需
+$\sum_{j=1}^{n}\tau(i_j)=N(i_1\cdots i_n)$ 次相邻对换，即可得到 $12\cdots n$。因此排列的奇偶性由 $N(i_1\cdots i_n)$ 的奇偶性决定，记
+\[
+\sgn(i_1\cdots i_n)=(-1)^{N(i_1\cdots i_n)}.
+\]
+
+\subsection{行列式的定义}
+
+\begin{defn}[行列式]
+设 $A=(a_{ij})\in M_n(K)$。定义 $A$ 的\textbf{行列式}为
+\begin{equation}
+\det A=|A|=\sum_{(i_1,\ldots,i_n)}(-1)^{N(i_1\cdots i_n)}
+a_{i_1 1}a_{i_2 2}\cdots a_{i_n n},
+\tag{1}
+\end{equation}
+其中求和遍历 $1,2,\ldots,n$ 的全部排列。
+\end{defn}
+
+映射 $A\mapsto\det A$ 称为 $M_n(K)$ 上的\textbf{行列式函数}。
+
+等价地，用列排列展开也有
+\[
+\det A=\sum_{(j_1,\ldots,j_n)}(-1)^{N(j_1\cdots j_n)}
+a_{1j_1}a_{2j_2}\cdots a_{nj_n}.
+\]
+
+由定义立即可见：
+
+\begin{enumerate}[label=(\arabic*)]
+\item 展开式中共有 $n!$ 项；
+\item 每一项中的 $n$ 个元素取自 $A$ 的不同行、不同列；
+\item 每一项前面的符号为 $(-1)^{N(i_1\cdots i_n)}$。特别地，若
+$\varepsilon_j$ 是第 $j$ 个标准列向量，则
+\[
+\det(\varepsilon_{i_1},\varepsilon_{i_2},\ldots,\varepsilon_{i_n})
+=(-1)^{N(i_1\cdots i_n)}.
+\]
+\end{enumerate}
+
+\section{行列式的性质}
+
+\subsection{列多重线性、反对称性与转置不变性}
+
+\begin{prop}[列多重线性]
+固定除第 $j$ 列以外的其余各列，则行列式关于第 $j$ 列是线性的：
+\[
+\det(\alpha_1,\ldots,\lambda\alpha_j+\mu\alpha'_j,\ldots,\alpha_n)
+=\lambda\det(\alpha_1,\ldots,\alpha_j,\ldots,\alpha_n)
++\mu\det(\alpha_1,\ldots,\alpha'_j,\ldots,\alpha_n).
+\]
+\end{prop}
+\begin{proof}
+在展开式 (1) 中，第 $j$ 列只贡献因子 $a_{i_j j}$，而这个因子关于第 $j$ 列线性。
+\end{proof}
+
+\begin{prop}[反对称性]
+若 $A$ 的两列相同，即 $\alpha_k=\alpha_l$（$k\ne l$），则 $|A|=0$。
+\end{prop}
+\begin{proof}
+把展开式中的列排列 $(i_1,\ldots,i_n)$ 与对换第 $k,l$ 个位置后得到的排列两两配对。两数对换改变排列的奇偶性，而两列相同使两项的乘积相等，所以两项相消。
+\end{proof}
+
+由此即得：
+\begin{enumerate}[label=(\arabic*)]
+\item 交换 $A$ 的任意两列，行列式变号；
+\item 若 $A$ 有两列成比例（特别地，有一列为零），则 $|A|=0$。
+\end{enumerate}
+事实上，交换第 $j,k$ 列变号可由
+\[
+0=\det(\ldots,\alpha_j+\alpha_k,\ldots,\alpha_j+\alpha_k,\ldots)
+\]
+按列线性展开，并利用相等两列的行列式为零得到。
+
+\begin{prop}
+$\det E_n=1$。
+\end{prop}
+\begin{proof}
+由 (1)，
+\[
+\det E_n=\sum_{(i_1,\ldots,i_n)}(-1)^{N(i_1\cdots i_n)}
+\delta_{i_1 1}\delta_{i_2 2}\cdots\delta_{i_n n}=(-1)^{N(12\cdots n)}=1.
+\]
+\end{proof}
+
+\begin{prop}[转置不变性]
+$\det(A^{\mathrm T})=\det A$。
+\end{prop}
+\begin{proof}
+由 (1)，
+\[
+\det(A^{\mathrm T})
+=\sum_{\sigma\in S_n}\sgn(\sigma)\prod_{j=1}^{n}a_{j,\sigma(j)}.
+\]
+作代换 $\sigma\mapsto\sigma^{-1}$，注意
+$\sgn(\sigma^{-1})=\sgn(\sigma)$，便得到 (1) 的右端。
+\end{proof}
+
+因此，关于列成立的性质，关于行同样成立：行列式关于每一行也是线性的，且有两行相同时行列式为零。
+
+由列多重线性还可立即得到：若 $A$ 的每一列都乘以数 $\lambda$，则
+\[
+\det(\lambda A)=\lambda^n\det A.
+\]
+
+\subsection{初等变换对行列式的影响}
+
+由上述性质可知，对 $A$ 作初等变换时，行列式按如下规律变化：
+
+\begin{enumerate}[label=(\arabic*)]
+\item 互换两行（或两列）：行列式变号；
+\item 用非零数 $c$ 乘某一行（或某一列）：行列式乘以 $c$；
+\item 把某一行（或某一列）的 $k$ 倍加到另一行（另一列）：行列式不变。
+\end{enumerate}
+
+第三条可由多重线性及“有两列（行）成比例时行列式为零”直接推出。由此，计算行列式时可先用初等变换将其化为上（或下）三角形，再把主对角线上的元素相乘，并记录换行、倍乘带来的符号。
+
+\section{行列式对任意行（列）的展开公式}
+
+\begin{defn}[余子式与代数余子式]
+设 $A=(a_{ij})\in M_n(K)$。划去 $A$ 的第 $i$ 行和第 $j$ 列后剩下的 $(n-1)$ 阶方阵的行列式记作 $M_{ij}$，称为 $(i,j)$ 元\textbf{余子式}；记
+\[
+A_{ij}=(-1)^{i+j}M_{ij},
+\]
+称为 $(i,j)$ 元\textbf{代数余子式}。
+\end{defn}
+
+\begin{thm}[按一行或一列展开]
+设 $A=(a_{ij})\in M_n(K)$。对任意固定的 $i$，
+\begin{equation}
+|A|=\sum_{j=1}^{n}(-1)^{i+j}a_{ij}M_{ij}
+=\sum_{j=1}^{n}a_{ij}A_{ij};
+\tag{2}
+\end{equation}
+对任意固定的 $j$，
+\begin{equation}
+|A|=\sum_{i=1}^{n}(-1)^{i+j}a_{ij}M_{ij}
+=\sum_{i=1}^{n}a_{ij}A_{ij}.
+\tag{3}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+先证 $i=1$ 的情形。记 $e_j=(0,\ldots,1,\ldots,0)$ 为第 $j$ 位等于 $1$ 的标准行向量。写 $A$ 的第一行为
+$\alpha_1=\sum_{j=1}^{n}a_{1j}e_j$。由第一行的线性性，
+\[
+|A|=\sum_{j=1}^{n}a_{1j}\det\begin{pmatrix}e_j\\ \alpha_2\\ \vdots\\ \alpha_n\end{pmatrix}.
+\]
+后一个行列式的第一行只有第 $j$ 位为 $1$，从展开式 (1) 看，只有 $i_1=j$ 的项留下；把 $j$ 移到排列首位需 $j-1$ 次相邻对换，故
+\[
+\det\begin{pmatrix}e_j\\ \alpha_2\\ \vdots\\ \alpha_n\end{pmatrix}
+=(-1)^{j-1}M_{1j}=(-1)^{1+j}M_{1j}.
+\]
+于是 $|A|=\sum_{j=1}^{n}(-1)^{1+j}a_{1j}M_{1j}$。
+
+对于一般的 $i$，把第 $i$ 行依次与上一行交换 $i-1$ 次，移到第一行；每次换行变号，再按上面的情形展开，即得 (2)。
+
+把 $A$ 换成 $A^{\mathrm T}$ 并利用 $|A^{\mathrm T}|=|A|$，即得列展开公式 (3)。
+\end{proof}
+
+公式 (2)、(3) 也称为按一行（列）的 Laplace 展开式；这正是第 6 节的一般 Laplace 展开定理在 $k=1$ 时的情形。
+
+\section{行列式的其他重要性质}
+
+\subsection{分块三角行列式}
+
+\begin{thm}
+设 $A\in M_m(K)$，$C\in M_{n-m}(K)$，$B$ 为 $m\times(n-m)$ 矩阵，则
+\[
+\begin{vmatrix}
+A&B\\
+0&C
+\end{vmatrix}=|A|\,|C|.
+\]
+\end{thm}
+\begin{proof}
+对 $m$ 作归纳。$m=1$ 时，按第一列展开即得
+$|M|=a_{11}|C|=|A||C|$。设 $m>1$，并设结论对 $m-1$ 已成立。按 $M$ 的第一列展开：
+\[
+|M|=\sum_{k=1}^{m}(-1)^{k+1}a_{k1}|M(\hat k,\hat 1)|.
+\]
+由归纳假设，$M(\hat k,\hat1)$ 是分块三角矩阵，其左上块为
+$A(\hat k,\hat1)$，右下块为 $C$，所以
+\[
+|M(\hat k,\hat1)|=|A(\hat k,\hat1)|\,|C|.
+\]
+于是
+\[
+|M|=\Bigl(\sum_{k=1}^{m}(-1)^{k+1}a_{k1}|A(\hat k,\hat1)|\Bigr)|C|
+=|A|\,|C|.
+\]
+\end{proof}
+
+转置后有
+\[
+\begin{vmatrix}
+A&0\\
+C&B
+\end{vmatrix}=|A|\,|B|.
+\]
+把两个块列整体互换可得
+\[
+\begin{vmatrix}
+0&A\\
+B&C
+\end{vmatrix}=(-1)^{mn}|A|\,|B|,
+\]
+其中左上角零块为 $m\times n$ 矩阵，$A$ 为 $m$ 阶方阵，$B$ 为 $n$ 阶方阵，$C$ 为 $n\times m$ 矩阵。
+
+\subsection{Vandermonde 行列式}
+
+\begin{defn}
+称
+\[
+\operatorname{Van}(a_1,\ldots,a_n)=
+\begin{vmatrix}
+1&a_1&a_1^2&\cdots&a_1^{n-1}\\
+1&a_2&a_2^2&\cdots&a_2^{n-1}\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&a_n&a_n^2&\cdots&a_n^{n-1}
+\end{vmatrix}
+\]
+为 $a_1,\ldots,a_n$ 的 \textbf{Vandermonde 行列式}。
+\end{defn}
+
+\begin{thm}
+\[
+\operatorname{Van}(a_1,\ldots,a_n)
+=\prod_{1\le i<j\le n}(a_j-a_i).
+\]
+\end{thm}
+\begin{proof}
+对 $n$ 归纳。$n=1$ 显然。设 $n\ge2$。在第 $n$ 列起，依次作列变换
+\[
+C_j\longleftarrow C_j-a_n C_{j-1}\qquad (j=n,n-1,\ldots,2).
+\]
+这些变换不改变行列式。变换后最后一行成为 $(1,0,\ldots,0)$，其余各行的第 $j$ 列（$j\ge2$）为
+$a_i^{j-2}(a_i-a_n)$。按最后一行展开，得
+\[
+\operatorname{Van}(a_1,\ldots,a_n)
+=(-1)^{1+n}\prod_{i=1}^{n-1}(a_i-a_n)\,
+\operatorname{Van}(a_1,\ldots,a_{n-1}).
+\]
+将 $(-1)^{1+n}\prod_{i=1}^{n-1}(a_i-a_n)
+=\prod_{i=1}^{n-1}(a_n-a_i)$，再用归纳假设即可。
+\end{proof}
+
+因此，$\operatorname{Van}(a_1,\ldots,a_n)\ne0$ 当且仅当
+$a_1,\ldots,a_n$ 两两不同。
+
+\begin{cor}[插值多项式]
+若 $a_1,\ldots,a_n$ 两两不同，则对任意 $b_1,\ldots,b_n\in K$，存在唯一的一个次数不超过 $n-1$ 的多项式
+$f(x)=c_0+c_1x+\cdots+c_{n-1}x^{n-1}$，使得 $f(a_i)=b_i$（$i=1,\ldots,n$）。
+\end{cor}
+\begin{proof}
+由 $f(a_i)=b_i$ 所得线性方程组的系数矩阵的行列式为
+\[
+\operatorname{Van}(a_1,\ldots,a_n)\ne0,
+\]
+故该方程组有唯一解。
+\end{proof}
+
+\subsection{一般分块行列式与 Schur 补}
+
+\begin{thm}
+设
+\[
+R=\begin{pmatrix}
+A&B\\
+C&D
+\end{pmatrix}\in M_n(K),\qquad A\in M_k(K),
+\]
+其中各块按相应阶数分块。若 $|A|\ne0$，则
+\[
+|R|=|A|\,|D-CA^{-1}B|.
+\]
+\end{thm}
+\begin{proof}
+作分块初等行变换：“第二块行减去 $CA^{-1}$ 倍的第一块行”，即
+\[
+\begin{pmatrix}
+E_k&0\\
+-CA^{-1}&E_{n-k}
+\end{pmatrix}R
+=
+\begin{pmatrix}
+A&B\\
+0&D-CA^{-1}B
+\end{pmatrix}.
+\]
+左边第一个矩阵的行列式为 $1$，所以左边矩阵的行列式等于 $|R|$。由分块三角行列式公式，
+\[
+|R|=|A|\,|D-CA^{-1}B|.
+\]
+\end{proof}
+
+\begin{cor}
+若四个块都是 $k$ 阶方阵（即 $n=2k$）且 $AC=CA$，则
+\[
+|R|=|AD-CB|.
+\]
+若 $A$ 不一定可逆，只要 $AC=CA$，上式仍成立。
+\end{cor}
+\begin{proof}
+当 $A$ 可逆时，
+\[
+|R|=|A|\,|D-CA^{-1}B|
+=|AD-ACA^{-1}B|=|AD-CB|.
+\]
+去掉“$A$ 可逆”的条件时用扰动法：令
+$A_\varepsilon=A+\varepsilon E_k$。因为 $AC=CA$，所以
+$A_\varepsilon C=CA_\varepsilon$；且 $|A_\varepsilon|$ 是关于 $\varepsilon$ 的多项式，只有有限个零点，故当 $\varepsilon\ne0$ 充分小时 $A_\varepsilon$ 可逆。对 $A_\varepsilon$ 利用已证的公式，再令 $\varepsilon\to0$，由行列式关于元素的多项式连续性即得 $|R|=|AD-CB|$。
+\end{proof}
+
+
+\section{行列式的初步应用}
+
+\subsection{齐次线性方程组}
+
+\begin{thm}
+设 $A\in M_n(K)$。齐次线性方程组 $AX=0$ 有非零解，当且仅当 $|A|=0$。
+\end{thm}
+\begin{proof}
+先注意：由初等变换对行列式的影响，
+\[
+A\ \text{可逆}\iff |A|\ne0.
+\]
+事实上，$A$ 可逆时可通过初等行变换化为 $E_n$，这些变换只把行列式乘以非零数或改变符号，故 $|A|\ne0$。反过来，若 $|A|\ne0$，用初等行变换化 $A$ 为阶梯形，其对角线元素之积不为零，故其秩为 $n$，即 $A$ 满秩、可逆。
+
+若 $|A|\ne0$，则 $A$ 可逆，$AX=0$ 两边左乘 $A^{-1}$ 得 $X=0$，故无非零解。
+
+若 $|A|=0$，则 $A$ 不满秩，$A$ 的列向量组线性相关，故存在非零的 $X$ 使 $AX=0$。因此 $AX=0$ 有非零解。
+\end{proof}
+
+\begin{cor}
+设 $A\in M_n(K)$。非齐次线性方程组 $AX=\beta$ 有唯一解，当且仅当 $|A|\ne0$；此时解可由下一小节的 Cramer 法则给出。
+\end{cor}
+
+\subsection{逆矩阵}
+
+\begin{defn}[伴随矩阵]
+设 $A=(a_{ij})\in M_n(K)$，$A_{ij}$ 是其 $(i,j)$ 元代数余子式。称
+\[
+A^*=(A_{ij})^{\mathrm T}=
+\begin{pmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{pmatrix}
+\]
+为 $A$ 的\textbf{伴随矩阵}。
+\end{defn}
+
+\begin{thm}
+对任意 $A\in M_n(K)$，有
+\[
+AA^*=A^*A=|A|\,E_n.
+\]
+\end{thm}
+\begin{proof}
+由伴随矩阵的定义，
+\[
+(AA^*)_{ij}=\sum_{k=1}^{n}a_{ik}A_{jk}.
+\]
+当 $i=j$ 时，上式是 $A$ 按第 $i$ 行展开的行列式，等于 $|A|$。
+
+当 $i\ne j$ 时，上式等于把 $A$ 的第 $j$ 行换成第 $i$ 行后所得矩阵按第 $j$ 行展开的行列式。这个矩阵有两行相同，故行列式为零。
+
+于是 $AA^*=|A|E_n$。同理（或对列作同样论证）有 $A^*A=|A|E_n$。
+\end{proof}
+
+\begin{cor}
+$A$ 可逆当且仅当 $|A|\ne0$；此时
+\[
+A^{-1}=\frac{1}{|A|}A^*.
+\]
+\end{cor}
+\begin{proof}
+若 $|A|\ne0$，由 $AA^*=|A|E_n$ 得
+$A\bigl(\frac1{|A|}A^*\bigr)=E_n$，故 $A$ 可逆且上式成立。反之，若 $A$ 可逆，则由上一小节所注意的 $|A|\ne0$ 即得。 
+\end{proof}
+
+\begin{thm}[Cramer 法则]
+设 $A\in M_n(K)$，$|A|\ne0$，$\beta=(b_1,\ldots,b_n)^{\mathrm T}$。则方程组 $AX=\beta$ 有唯一解 $X=(x_1,\ldots,x_n)^{\mathrm T}$，其中
+\[
+x_j=\frac{|A_j|}{|A|}\qquad(j=1,\ldots,n),
+\]
+这里 $A_j$ 是把 $A$ 的第 $j$ 列换成 $\beta$ 后得到的矩阵。
+\end{thm}
+\begin{proof}
+因 $|A|\ne0$，$A$ 可逆，解唯一，且
+\[
+X=A^{-1}\beta=\frac{1}{|A|}A^*\beta.
+\]
+第 $j$ 个分量为
+\[
+x_j=\frac{1}{|A|}\sum_{i=1}^{n}A_{ij}b_i.
+\]
+而 $\sum_{i=1}^{n}A_{ij}b_i$ 正是把 $A$ 的第 $j$ 列换成 $\beta$ 后按第 $j$ 列展开的行列式 $|A_j|$。故 $x_j=|A_j|/|A|$。
+\end{proof}
+
+\subsection{矩阵乘积的行列式}
+
+\begin{thm}
+设 $A,B\in M_n(K)$，则
+\[
+|AB|=|A|\,|B|.
+\]
+\end{thm}
+\begin{proof}
+若 $|A|=0$，则 $A$ 不满秩，故 $r(AB)\le r(A)<n$，于是 $|AB|=0=|A||B|$。
+
+下面设 $|A|\ne0$，则 $A$ 可逆，因而可写成有限个初等矩阵的乘积
+\[
+A=P_1P_2\cdots P_s .
+\]
+对初等矩阵 $P$，由初等变换对行列式的影响可直接验证
+\[
+|PB|=|P|\,|B|
+\]
+对三类初等矩阵都成立：换行时两边同时变号；某行乘以 $c\ne0$ 时两边同时乘以 $c$；把一行（列）的倍数加到另一行（列）时两边都不变。于是
+\[
+|AB|=|P_1P_2\cdots P_sB|
+=|P_1|\,|P_2\cdots P_sB|
+=\cdots
+=|P_1|\cdots|P_s|\,|B|
+=|A|\,|B|.
+\]
+\end{proof}
+
+\begin{cor}
+若 $A\in M_n(K)$ 可逆，则 $|A^{-1}|=|A|^{-1}$，且对任何整数 $m$，有 $|A^m|=|A|^m$。
+\end{cor}
+
+\subsection{矩阵的秩与行列式}
+
+设 $A\in M_{m,n}(K)$。若
+\[
+1\le i_1<\cdots<i_r\le m,\qquad
+1\le j_1<\cdots<j_r\le n,
+\]
+则称位于这些行、这些列交叉处的 $r^2$ 个元素组成的 $r$ 阶方阵的行列式为 $A$ 的一个 \textbf{$r$ 阶子式}，记作
+\[
+A\{i_1\cdots i_r\mid j_1\cdots j_r\}.
+\]
+
+\begin{thm}\label{thm:full-row}
+设 $A\in M_{m,n}(K)$。则 $r(A)=m$ 当且仅当 $A$ 有一个非零的 $m$ 阶子式。
+\end{thm}
+\begin{proof}
+设 $r(A)=m$。把 $A$ 按列分块为 $A=(\alpha_1,\ldots,\alpha_n)$。由于列秩等于 $m$，存在 $m$ 个线性无关的列
+$\alpha_{i_1},\ldots,\alpha_{i_m}$。令
+$B=(\alpha_{i_1},\ldots,\alpha_{i_m})$，则 $B$ 为 $m$ 阶方阵且 $|B|\ne0$。于是
+\[
+A\{1\cdots m\mid i_1\cdots i_m\}=|B|\ne0.
+\]
+
+反过来，设某个 $m$ 阶子式非零。不妨设
+$A\{1\cdots m\mid j_1\cdots j_m\}\ne0$（一般情形只需交换行、并注意换行至多相差一个符号）。令
+$B=(\alpha_{j_1},\ldots,\alpha_{j_m})$。则 $|B|\ne0$，故 $B$ 的 $m$ 个列向量线性无关，从而 $r(A)\ge m$。又显然 $r(A)\le m$，所以 $r(A)=m$。
+\end{proof}
+
+\begin{thm}
+设 $A\in M_{m,n}(K)$，$1\le r\le\min\{m,n\}$。则
+\[
+r(A)=r
+\]
+当且仅当 $A$ 有一个非零的 $r$ 阶子式，且 $A$ 的所有 $r+1$ 阶子式都为零。
+\end{thm}
+\begin{proof}
+若 $r(A)=r$，由秩的定义与上面的定理（必要时对转置矩阵使用）即知存在非零的 $r$ 阶子式；而任何 $r+1$ 阶非零子式都会给出 $r+1$ 个线性无关的行（列），故不可能。
+
+反过来，设 $A$ 的所有 $r+1$ 阶子式都为零，且某个 $r$ 阶子式非零。若非零的 $r$ 阶子式所对应的 $r$ 行 $r$ 列构成的方阵为 $B$，则 $|B|\ne0$，所以这 $r$ 行（或 $r$ 列）线性无关，故 $r(A)\ge r$。若 $r(A)>r$，则可取 $r+1$ 个线性无关的行组成一个 $(r+1)\times n$ 矩阵 $C$。对 $C^{\mathrm T}$ 使用定理 \ref{thm:full-row}，知 $C$ 有一个非零的 $r+1$ 阶子式，它也是 $A$ 的 $r+1$ 阶子式，矛盾。因此 $r(A)\le r$，结合 $r(A)\ge r$ 得 $r(A)=r$。
+\end{proof}
+
+于是有：\textbf{矩阵的秩等于其最高阶非零子式的阶数。}
+
+\section{Laplace 展开式与 Binet--Cauchy 公式}
+
+\subsection{Laplace 展开定理}
+
+设 $A=(a_{ij})\in M_n(K)$。对
+\[
+I=\{i_1<\cdots<i_k\}\subseteq \{1,\ldots,n\},\qquad
+J=\{j_1<\cdots<j_k\}\subseteq \{1,\ldots,n\},
+\]
+记
+\[
+A\{I\mid J\}=\det(a_{i_r j_s})_{1\le r,s\le k}
+\]
+为 $A$ 中位于 $I$ 行、$J$ 列交叉处的 $k$ 阶子式；记
+\[
+A[I\mid J]=\det(a_{p_r q_s})_{1\le r,s\le n-k}
+\]
+为划去 $I$ 中的行和 $J$ 中的列后剩下的 $(n-k)$ 阶方阵的行列式
+（其中 $\{p_1<\cdots<p_{n-k}\}=\{1,\ldots,n\}\setminus I$，
+$\{q_1<\cdots<q_{n-k}\}=\{1,\ldots,n\}\setminus J$）。
+板书中也把 $A\{I\mid J\}$ 写成
+$A\left\{\begin{smallmatrix}i_1\cdots i_k\\ j_1\cdots j_k\end{smallmatrix}\right\}$。
+
+\begin{thm}[Laplace 展开定理]
+设 $A=(a_{ij})\in M_n(K)$，固定
+$1\le i_1<\cdots<i_k\le n$，并记 $I=\{i_1,\ldots,i_k\}$。则
+\begin{equation}
+|A|=\sum_{\substack{J\subseteq\{1,\ldots,n\}\\ |J|=k}}
+(-1)^{\sum_{i\in I}i+\sum_{j\in J}j}\,
+A\{I\mid J\}\,A[I\mid J].
+\tag{4}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+记 $I$ 的补集为
+\[
+I^c=\{i'_1<\cdots<i'_{n-k}\},
+\]
+并记
+\[
+\sigma=(i_1,\ldots,i_k,i'_1,\ldots,i'_{n-k}).
+\]
+把 $A$ 的行按 $\sigma$ 的次序排列，所得矩阵的行列式等于
+$(-1)^{N(\sigma)}|A|$。对这个矩阵按列展开，得
+\begin{equation}
+|A|=(-1)^{N(\sigma)}
+\sum_{\lambda\in S_n}(-1)^{N(\lambda)}
+a_{i_1\lambda_1}\cdots a_{i_k\lambda_k}
+a_{i'_1\lambda_{k+1}}\cdots a_{i'_{n-k}\lambda_n}.
+\tag{5}
+\end{equation}
+
+对任意 $\lambda=(\lambda_1,\ldots,\lambda_n)\in S_n$，令
+\[
+J=\{\lambda_1,\ldots,\lambda_k\}
+=\{j_1<\cdots<j_k\},
+\]
+其补集记为
+\[
+J^c=\{j'_1<\cdots<j'_{n-k}\}.
+\]
+再令
+\[
+u=(\lambda_1,\ldots,\lambda_k),\qquad
+v=(\lambda_{k+1},\ldots,\lambda_n).
+\]
+则 $u$ 是 $j_1,\ldots,j_k$ 的一个排列，$v$ 是
+$j'_1,\ldots,j'_{n-k}$ 的一个排列，并且
+\[
+\lambda=(u_1,\ldots,u_k,v_1,\ldots,v_{n-k}).
+\]
+因此
+\[
+N(\lambda)=N(u_1\cdots u_kv_1\cdots v_{n-k}).
+\]
+反过来，任取 $J\subseteq[ n]$，$|J|=k$，再任取 $J$ 的一个排列 $u$ 与 $J^c$ 的一个排列 $v$，把 $u,v$ 依次拼起来，就唯一得到 (5) 中一个 $\lambda$。故 (5) 可以重新分组为
+\[
+|A|=\sum_{\substack{J\subseteq[ n]\\ |J|=k}}
+\sum_{u}\sum_{v}
+(-1)^{N(\sigma)+N(u_1\cdots u_kv_1\cdots v_{n-k})}
+a_{i_1u_1}\cdots a_{i_ku_k}
+a_{i'_1v_1}\cdots a_{i'_{n-k}v_{n-k}}.
+\]
+
+下面计算两种反序数。首先，由于
+$i_1<\cdots<i_k$ 和 $i'_1<\cdots<i'_{n-k}$ 各自递增，
+\[
+N(\sigma)=\sum_{r=1}^k(i_r-r).
+\]
+事实上，对每个 $i_r$，比它小的数有 $i_r-1$ 个，其中 $r-1$ 个是
+$i_1,\ldots,i_{r-1}$，所以补集里排在它后面的数有 $(i_r-1)-(r-1)=i_r-r$ 个。
+
+其次，$N(u_1\cdots u_kv_1\cdots v_{n-k})$ 的反序对分为三部分：前一块内部、后一块内部、以及从前一块跨到后一块。于是
+\[
+N(u_1\cdots u_kv_1\cdots v_{n-k})
+=N(u_1\cdots u_k)+N(v_1\cdots v_{n-k})
++\sum_{r=1}^k(j_r-r).
+\]
+最后一项来自跨越两块的逆序：对每个 $j_r$，在补集 $J^c$ 中比它小的数同样恰有 $j_r-r$ 个，且这些数都位于后一块，故都与它构成反序对。
+
+把这两个等式代入上面的指数，得
+\[
+N(\sigma)+N(u_1\cdots u_kv_1\cdots v_{n-k})
+=\sum_{i\in I}i+\sum_{j\in J}j+N(u)+N(v)
+-2(1+2+\cdots+k).
+\]
+末尾的 $2(1+\cdots+k)$ 是偶数，故相应的符号等于
+\[
+(-1)^{\sum_{i\in I}i+\sum_{j\in J}j}
+(-1)^{N(u)}(-1)^{N(v)}.
+\]
+再注意
+\[
+\sum_{u}(-1)^{N(u)}a_{i_1u_1}\cdots a_{i_ku_k}
+=A\{I\mid J\},
+\qquad
+\sum_{v}(-1)^{N(v)}a_{i'_1v_1}\cdots a_{i'_{n-k}v_{n-k}}
+=A[I\mid J],
+\]
+因为 $j_1<\cdots<j_k$ 与 $j'_1<\cdots<j'_{n-k}$ 已经分别按递增顺序排好。把它们分别对 $u,v$ 求和并代回，即得 (4)。
+\end{proof}
+
+取 $k=1$，就是上一节按一行（列）的展开公式；取 $k=n$，则得到 $|A|=|A|$ 的恒等式。
+
+\subsection{Binet--Cauchy 公式}
+
+\begin{thm}[Binet--Cauchy 公式]
+设 $A\in M_{m,n}(K)$，$B\in M_{n,m}(K)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $m>n$，则 $|AB|=0$；
+\item 若 $m=n$，则 $|AB|=|A|\,|B|$；
+\item 若 $m<n$，记
+\[
+J=\{j_1<\cdots<j_m\}\subseteq \{1,\ldots,n\},
+\]
+则
+\begin{equation}
+|AB|
+=\sum_{1\le j_1<\cdots<j_m\le n}
+A\{1\cdots m\mid j_1\cdots j_m\}\,
+B\{j_1\cdots j_m\mid 1\cdots m\}.
+\tag{6}
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+$m=n$ 的情形就是矩阵乘积的行列式公式；$m>n$ 时，
+\[
+r(AB)\le r(A)\le n<m,
+\]
+故 $|AB|=0$。以下设 $m<n$。
+
+构造 $m+n$ 阶分块矩阵
+\[
+M=\begin{pmatrix}
+A&0\\
+E_n&B
+\end{pmatrix},
+\]
+其中 $A$ 占前 $m$ 行、前 $n$ 列，$B$ 占后 $n$ 行、后 $m$ 列。
+
+先作块列变换 $C_2\leftarrow C_2-C_1B$，得
+\[
+M\longrightarrow
+\begin{pmatrix}
+A&-AB\\
+E_n&0
+\end{pmatrix}.
+\]
+再把后 $m$ 列与前 $n$ 列互换。这是 $nm$ 次列对换，故
+\[
+(-1)^{nm}|M|
+=
+\begin{vmatrix}
+-AB&A\\
+0&E_n
+\end{vmatrix}
+=|-AB|=(-1)^m|AB|.
+\]
+因此
+\begin{equation}
+|M|=(-1)^{mn+m}|AB|.
+\tag{7}
+\end{equation}
+
+另一方面，对 $M$ 按前 $m$ 行使用 Laplace 展开。由于前 $m$ 行只有前 $n$ 列可能非零，非零项对应
+$J=\{j_1<\cdots<j_m\}\subseteq\{1,\ldots,n\}$。记
+$J^c=\{j'_1<\cdots<j'_{n-m}\}$，则
+\[
+|M|=\sum_{1\le j_1<\cdots<j_m\le n}
+(-1)^{\frac{m(m+1)}2+\sum_{j\in J}j}
+A\{1\cdots m\mid J\}\cdot N_J,
+\]
+其中 $N_J$ 是划去前 $m$ 行及第 $j_1,\ldots,j_m$ 列后所得的 $n$ 阶行列式，即
+\[
+N_J=\det(e_{j'_1},\ldots,e_{j'_{n-m}},B_1,\ldots,B_m),
+\]
+这里 $B_1,\ldots,B_m$ 是 $B$ 的列向量。对这个行列式按前 $n-m$ 列展开，只有取第 $j'_1,\ldots,j'_{n-m}$ 行时才有非零项，于是
+\[
+N_J
+=(-1)^{\frac{(n-m)(n-m+1)}2+\sum_{j\in J^c}j}
+B\{J\mid 1\cdots m\}.
+\]
+因此
+\[
+|M|=\sum_{J}(-1)^E
+A\{1\cdots m\mid J\}\,B\{J\mid 1\cdots m\},
+\]
+其中
+\[
+E=\frac{m(m+1)}2+\frac{(n-m)(n-m+1)}2+\frac{n(n+1)}2.
+\]
+直接检验 $E\equiv mn+m\pmod2$，故
+\begin{equation}
+|M|=(-1)^{mn+m}
+\sum_{J}A\{1\cdots m\mid J\}\,B\{J\mid 1\cdots m\}.
+\tag{8}
+\end{equation}
+比较 (7) 与 (8)，即得 (6)。
+\end{proof}
+
+\begin{cor}[Cauchy 恒等式]
+对 $a_1,\ldots,a_n,b_1,\ldots,b_n,c_1,\ldots,c_n,d_1,\ldots,d_n\in K$，有
+\[
+\sum_{1\le i<j\le n}
+\begin{vmatrix}a_i&a_j\\ b_i&b_j\end{vmatrix}
+\begin{vmatrix}c_i&c_j\\ d_i&d_j\end{vmatrix}
+=
+\Bigl(\sum_{i=1}^{n}a_ic_i\Bigr)
+\Bigl(\sum_{i=1}^{n}b_id_i\Bigr)
+-\Bigl(\sum_{i=1}^{n}a_id_i\Bigr)
+\Bigl(\sum_{i=1}^{n}b_ic_i\Bigr).
+\]
+特别地，取 $c_i=a_i$，$d_i=b_i$，得
+\[
+\sum_{1\le i<j\le n}(a_ib_j-a_jb_i)^2
+=\Bigl(\sum_{i=1}^{n}a_i^2\Bigr)
+\Bigl(\sum_{i=1}^{n}b_i^2\Bigr)
+-\Bigl(\sum_{i=1}^{n}a_ib_i\Bigr)^2.
+\]
+\end{cor}
+\begin{proof}
+在 Binet--Cauchy 公式中取 $m=2$，并令
+\[
+A=\begin{pmatrix}a_1&\cdots&a_n\\ b_1&\cdots&b_n\end{pmatrix},\qquad
+B=\begin{pmatrix}c_1&d_1\\ \vdots&\vdots\\ c_n&d_n\end{pmatrix}.
+\]
+计算 $AB$ 的行列式，并比较两边即得。
+\end{proof}
+
+\end{document}

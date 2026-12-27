@@ -1,0 +1,251 @@
+% ==STYLE-BEGIN==
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.4cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% ---- 版式 ----
+\linespread{1.15}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.6em}
+\setlist{nosep,leftmargin=2em}
+
+% ---- 页眉 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\coursename}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- 定理环境：中文用正体，标题加粗，按小节共用一条流水号 ----
+\newtheoremstyle{cnthm}{0.7em}{0.7em}{\normalfont}{}{\bfseries}{}{0.5em}{}
+\theoremstyle{cnthm}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{defn}[thm]{定义}
+\newtheorem{rem}[thm]{注}
+\newtheorem{exa}[thm]{例}
+\newtheorem{conj}[thm]{猜想}
+\renewcommand{\proofname}{\bfseries 证明}
+\providecommand{\coursename}{}
+% ==STYLE-END==
+
+
+\renewcommand{\coursename}{高等代数\,·\,1125}
+\title{高等代数 1125}
+\date{}
+\begin{document}
+\maketitle
+
+\section{逆矩阵}
+
+\begin{defn}
+设 $A\in M_n(K)$。若存在 $B\in M_n(K)$，使得
+\[
+AB=BA=E_n,
+\]
+则称 $A$ 是\textbf{可逆矩阵}，$B$ 是 $A$ 的\textbf{逆矩阵}。
+\end{defn}
+
+\begin{prop}
+$A\in M_n(K)$ 可逆 $\iff$ $A$ 满秩。
+\end{prop}
+\begin{proof}
+若 $A$ 可逆，则 $n=r(E_n)=r(AB)\le r(A)\le n$，故 $r(A)=n$。反之，若 $r(A)=n$，则 $A$ 可写为有限个初等矩阵的乘积，因而是可逆的。
+\end{proof}
+
+\begin{lem}
+若 $A,B,B_1\in M_n(K)$ 且
+\[
+AB=B_1A=E_n,
+\]
+则 $B=B_1$。
+\end{lem}
+\begin{proof}
+$B=E_nB=B_1AB=B_1E_n=B_1$。
+\end{proof}
+
+\begin{cor}
+可逆矩阵的逆矩阵唯一。
+\end{cor}
+
+\section{Sylvester 秩不等式}
+
+\begin{prop}[Sylvester]
+设 $A\in M_{m,n}(K)$，$B\in M_{n,s}(K)$，则
+\[
+r(AB)\ge r(A)+r(B)-n.
+\]
+\end{prop}
+
+\begin{proof}
+若 $A=0$，则 $r(AB)=0$，而 $r(A)+r(B)-n=r(B)-n\le0$，结论成立。
+
+以下设 $A\ne0$，记 $r=r(A)$，并取 $A$ 的秩标准形
+\[
+D=\begin{pmatrix}E_r&0\\0&0\end{pmatrix}_{m\times n}.
+\]
+于是存在满秩方阵 $P,Q$，使得 $PAQ=D$。令 $B_1=Q^{-1}B$，则 $r(B_1)=r(B)$，且
+\[
+r(AB)=r(PAB)=r(PAQ\,Q^{-1}B)=r(DB_1).
+\]
+记 $B_1$ 的行为 $\beta_1,\ldots,\beta_n$。于是 $DB_1$ 的前 $r$ 行为
+$\beta_1,\ldots,\beta_r$，其余各行为零，故 $r(DB_1)$ 等于
+$\beta_1,\ldots,\beta_r$ 的秩。取 $\beta_1,\ldots,\beta_r$ 的一个极大线性无关组，再与 $\beta_{r+1},\ldots,\beta_n$ 合并；所得向量组能线性表示 $\beta_1,\ldots,\beta_n$。因此
+\[
+r(B_1)\le r(DB_1)+(n-r).
+\]
+代入 $r(B_1)=r(B)$ 和 $r(DB_1)=r(AB)$，移项即得
+\[
+r(AB)\ge r(A)+r(B)-n.
+\]
+\end{proof}
+
+\begin{rem}
+这个命题有多种证明方法。上一节已经给出了一种证明方法，这里是第二种（从秩的标准形出发的证明）。
+\end{rem}
+
+\section{特殊矩阵}
+
+\subsection{对称矩阵与反对称矩阵}
+
+\begin{defn}
+设 $A=(a_{ij})\in M_n(K)$。若 $A^{\mathrm T}=A$，即
+\[
+a_{ij}=a_{ji}\qquad(\forall\,i,j),
+\]
+则称 $A$ 为\textbf{对称矩阵}。记 $W$ 为 $M_n(K)$ 中所有对称矩阵组成的集合。易知 $W$ 是 $M_n(K)$ 的一个子空间，且
+\[
+\dim W=\frac{n^2+n}{2}.
+\]
+它的一组基为
+\[
+\{E_{11},\ldots,E_{nn}\}\cup\{E_{ij}+E_{ji}:1\le i<j\le n\}.
+\]
+\end{defn}
+
+\begin{defn}
+若 $A^{\mathrm T}=-A$，即
+\[
+a_{ij}=-a_{ji}\qquad(\forall\,i,j),
+\]
+则称 $A$ 为\textbf{反对称矩阵}。记 $V$ 为所有反对称矩阵组成的集合。则 $V$ 也是 $M_n(K)$ 的一个子空间，且
+\[
+\dim V=\frac{n^2-n}{2};
+\qquad
+\{E_{ij}-E_{ji}:1\le i<j\le n\}
+\]
+是 $V$ 的一组基。
+\end{defn}
+
+注意到
+\[
+\dim W+\dim V=n^2=\dim M_n(K),\qquad W\cap V=\{0\},
+\]
+所以
+\[
+M_n(K)=W\oplus V.
+\]
+也就是说，每一个矩阵都可以唯一地分解成一个对称矩阵与一个反对称矩阵之和。事实上，
+\[
+A=\frac{A+A^{\mathrm T}}{2}+\frac{A-A^{\mathrm T}}{2}.
+\]
+若 $A=A_1+A_2=B_1+B_2$，其中 $A_1,B_1$ 对称，$A_2,B_2$ 反对称，则
+$A_1-B_1=B_2-A_2\in W\cap V=\{0\}$，故分解唯一。
+
+\subsection{上（下）三角矩阵}
+
+称 $A=(a_{ij})\in M_n(K)$ 为\textbf{上三角矩阵}，如果
+\[
+a_{ij}=0\qquad(i>j);
+\]
+称 $A$ 为\textbf{下三角矩阵}，如果
+\[
+a_{ij}=0\qquad(i<j).
+\]
+
+\begin{prop}
+若 $A=(a_{ij})$ 与 $B=(b_{ij})$ 都是 $n$ 阶上三角矩阵，则 $AB$ 也是上三角矩阵。
+\end{prop}
+\begin{proof}
+当 $i>j$ 时，
+\[
+(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]
+若 $k<i$，则 $a_{ik}=0$；若 $k\ge i$，则 $k\ge i>j$，故 $b_{kj}=0$。因此 $(AB)_{ij}=0$，即 $AB$ 是上三角矩阵。下三角的情形同理。
+\end{proof}
+
+\section{分块矩阵}
+
+设 $A=(a_{ij})\in M_{m,n}(K)$，$B=(b_{ij})\in M_{n,k}(K)$。把 $A$ 的行分成 $r$ 组，各组行数为
+$m_1,\ldots,m_r$；把 $A$ 的列分成 $s$ 组，各组列数为
+$n_1,\ldots,n_s$。把 $B$ 的行按同样的 $n_1,\ldots,n_s$ 分组，把 $B$ 的列分成 $t$ 组，各组列数为 $k_1,\ldots,k_t$。于是 $m=\sum_i m_i$，$n=\sum_j n_j$，$k=\sum_j k_j$。
+
+用横线和竖线表示这些分组，分块矩阵的示意图如下：
+\[
+A=\left(\begin{array}{ccc|ccc}
+a_{11}&\cdots&a_{1,n_1}&a_{1,n_1+1}&\cdots&a_{1n}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{m_1,1}&\cdots&a_{m_1,n_1}&a_{m_1,n_1+1}&\cdots&a_{m_1,n}\\
+\hline
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{m,1}&\cdots&a_{m,n_1}&a_{m,n_1+1}&\cdots&a_{mn}
+\end{array}\right)
+=
+\begin{pmatrix}
+A_{11}&\cdots&A_{1s}\\
+\vdots&&\vdots\\
+A_{r1}&\cdots&A_{rs}
+\end{pmatrix},
+\]
+其中 $A_{ij}\in M_{m_i,n_j}(K)$。同理
+\[
+B=\left(\begin{array}{ccc|ccc}
+b_{11}&\cdots&b_{1,k_1}&b_{1,k_1+1}&\cdots&b_{1k}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+b_{n_1,1}&\cdots&b_{n_1,k_1}&b_{n_1,k_1+1}&\cdots&b_{n_1,k}\\
+\hline
+\vdots&&\vdots&\vdots&&\vdots\\
+b_{n,1}&\cdots&b_{n,k_1}&b_{n,k_1+1}&\cdots&b_{nk}
+\end{array}\right)
+=
+\begin{pmatrix}
+B_{11}&\cdots&B_{1t}\\
+\vdots&&\vdots\\
+B_{s1}&\cdots&B_{st}
+\end{pmatrix},
+\]
+其中 $B_{ij}\in M_{n_i,k_j}(K)$。
+
+注意：$A$ 的列分法必须与 $B$ 的行分法一致，否则各块乘积 $A_{il}B_{lj}$ 没有意义。此时 $AB$ 可按同样的方式分块：
+\[
+AB=
+\begin{pmatrix}
+A_{11}&\cdots&A_{1s}\\
+\vdots&&\vdots\\
+A_{r1}&\cdots&A_{rs}
+\end{pmatrix}
+\begin{pmatrix}
+B_{11}&\cdots&B_{1t}\\
+\vdots&&\vdots\\
+B_{s1}&\cdots&B_{st}
+\end{pmatrix}
+=
+\begin{pmatrix}
+C_{11}&\cdots&C_{1t}\\
+\vdots&&\vdots\\
+C_{r1}&\cdots&C_{rt}
+\end{pmatrix},
+\]
+其中
+\[
+C_{ij}=\sum_{l=1}^{s}A_{il}B_{lj}
+\qquad(1\le i\le r,\ 1\le j\le t).
+\]
+
+\end{document}
